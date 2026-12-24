@@ -12,15 +12,6 @@ import type {
   TestimonialItem,
 } from "@/types/database";
 
-/**
- * Data Service Layer
- * ------------------
- * Currently serves rich hardcoded data out-of-the-box so the entire site works
- * immediately with zero configuration. Once NEXT_PUBLIC_SUPABASE_URL and
- * NEXT_PUBLIC_SUPABASE_ANON_KEY are added to `.env.local` (or Cloudflare Pages
- * Environment Variables), reads and inquiry writes automatically connect to Supabase.
- */
-
 export async function fetchProjects(): Promise<ProjectItem[]> {
   const supabase = getSupabaseClient();
   if (!supabase) return PROJECTS_DATA;
@@ -78,11 +69,35 @@ export async function fetchTestimonials(): Promise<TestimonialItem[]> {
   }
 }
 
+async function triggerResendEmails(
+  payload: InquiryPayload,
+  referenceId: string
+): Promise<boolean> {
+  if (!payload.email) return false;
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...payload,
+        reference_id: referenceId,
+      }),
+    });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { emailSent?: boolean };
+    return Boolean(data.emailSent);
+  } catch {
+    return false;
+  }
+}
+
 export async function submitInquiry(
   payload: InquiryPayload
 ): Promise<InquiryResult> {
   const referenceId = `ADL-${Math.floor(100000 + Math.random() * 900000)}`;
   const supabase = getSupabaseClient();
+
+  let savedToSupabase = false;
 
   if (supabase) {
     try {
@@ -101,21 +116,18 @@ export async function submitInquiry(
       ]);
 
       if (!error) {
-        return {
-          success: true,
-          storageMode: "supabase",
-          referenceId,
-          message:
-            "Thank you! Your inquiry has been received. Our team will review your requirements and contact you shortly.",
-        };
+        savedToSupabase = true;
       }
     } catch {
-      // Fall through cleanly to local-demo confirmation so leads are never lost
+      // Fall through cleanly so email & user confirmation still succeed
     }
   }
 
-  // Local / Hardcoded Mode: persist safely to browser localStorage as backup & return instant success
-  if (typeof window !== "undefined") {
+  // Trigger automated Thank You email (noreply@akurudigital.com) + support@akurudigital.com alert via Cloudflare Worker + Resend
+  const emailSent = await triggerResendEmails(payload, referenceId);
+
+  // Local backup if Supabase table hasn't been created yet
+  if (!savedToSupabase && typeof window !== "undefined") {
     try {
       const existing = JSON.parse(
         window.localStorage.getItem("akuru_digital_inquiries") || "[]"
@@ -130,15 +142,17 @@ export async function submitInquiry(
         JSON.stringify(existing.slice(0, 20))
       );
     } catch {
-      // ignore storage quota issues
+      // ignore storage quota errors
     }
   }
 
   return {
     success: true,
-    storageMode: "local-demo",
+    storageMode: savedToSupabase ? "supabase" : "local-demo",
     referenceId,
-    message:
-      "Thank you! Your inquiry has been recorded. For the fastest response, you may also send your reference directly via WhatsApp.",
+    emailSent,
+    message: emailSent
+      ? `Thank you! A confirmation email has been sent to ${payload.email}. Our team will review your requirements and contact you shortly.`
+      : "Thank you! Your inquiry has been received. Our engineering team will review your requirements and contact you shortly.",
   };
 }

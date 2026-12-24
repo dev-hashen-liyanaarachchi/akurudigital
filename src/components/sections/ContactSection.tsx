@@ -47,7 +47,14 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !phone.trim() || !details.trim()) return;
+    if (
+      !fullName.trim() ||
+      !phone.trim() ||
+      !email.trim() ||
+      !details.trim()
+    ) {
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -133,7 +140,10 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="glass-panel flex items-center gap-4 rounded-2xl p-4">
+              <a
+                href={`mailto:${BRAND_INFO.email}`}
+                className="glass-panel glass-panel-hover flex items-center gap-4 rounded-2xl p-4"
+              >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400 ring-1 ring-violet-400/35">
                   <Mail className="h-6 w-6" />
                 </div>
@@ -143,7 +153,7 @@ export function ContactSection() {
                     {BRAND_INFO.email}
                   </p>
                 </div>
-              </div>
+              </a>
 
               <div className="glass-panel flex items-center gap-4 rounded-2xl p-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/35">
@@ -188,6 +198,12 @@ export function ContactSection() {
                   <p className="mt-1 font-mono text-xs text-emerald-300">
                     Reference ID: {result.referenceId}
                   </p>
+                  {result.emailSent && (
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] text-cyan-200">
+                      <Mail className="h-3 w-3" />
+                      Thank You email sent from {BRAND_INFO.noreplyEmail}
+                    </span>
+                  )}
                   <p className="mx-auto mt-3 max-w-md text-sm text-slate-200">
                     {result.message}
                   </p>
@@ -265,14 +281,15 @@ export function ContactSection() {
                         htmlFor="email"
                         className="mb-1.5 block text-xs font-semibold text-slate-300"
                       >
-                        Email Address (Optional)
+                        Email Address *
                       </label>
                       <input
                         id="email"
                         type="email"
+                        required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.lk"
+                        placeholder="you@company.com"
                         className="w-full rounded-xl border border-white/15 bg-obsidian-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
                       />
                     </div>

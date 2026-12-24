@@ -93,5 +93,6 @@ export interface InquiryResult {
   success: boolean;
   storageMode: "supabase" | "local-demo";
   referenceId: string;
+  emailSent: boolean;
   message: string;
 }

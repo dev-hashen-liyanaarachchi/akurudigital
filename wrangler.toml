@@ -1,8 +1,15 @@
-# Cloudflare Workers Static Assets configuration
-# Static asset requests are free & unlimited (do not consume Worker request quota)
+# Cloudflare Workers + Static Assets configuration
+# Static asset requests (HTML, JS, CSS, images) are served free & unlimited.
+# API requests (/api/contact) are handled server-side by worker/index.ts for Resend emails.
 name = "akurudigital"
+main = "worker/index.ts"
 compatibility_date = "2025-01-01"
 
 [assets]
 directory = "./out"
+binding = "ASSETS"
 not_found_handling = "404-page"
+
+[vars]
+RESEND_FROM_EMAIL = "Akuru Digital Lanka <noreply@akurudigital.com>"
+SUPPORT_INBOX_EMAIL = "support@akurudigital.com"

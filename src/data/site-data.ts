@@ -14,10 +14,11 @@ export const BRAND_INFO = {
   sinhalaTagline: "ඔබේ IT වැඩට අපේ සහය!",
   englishSupportTagline: "Your IT Work, Our Support!",
   location: "Gampaha, Sri Lanka",
-  phoneDisplay: "072 175 6177",
-  phoneIntl: "+94 72 175 6177",
-  whatsappNumber: "94721756177",
-  email: "hello@akurudigital.lk",
+  phoneDisplay: "076 013 9326",
+  phoneIntl: "+94 76 013 9326",
+  whatsappNumber: "94760139326",
+  email: "support@akurudigital.com",
+  noreplyEmail: "noreply@akurudigital.com",
   facebookFollowers: "5K+",
   facebookUrl: "https://facebook.com",
   hours: "Mon – Sun: 8.00 AM – 10.00 PM (IST)",
@@ -622,6 +623,6 @@ export const FAQ_DATA: FaqItem[] = [
     id: "faq-5",
     question: "Will I receive full source code ownership and post-launch support?",
     answer:
-      "Absolutely. Upon completion, you retain full ownership of your domain and project deliverables. Every package includes dedicated post-launch support, and our team remains directly reachable on 072 175 6177.",
+      "Absolutely. Upon completion, you retain full ownership of your domain and project deliverables. Every package includes dedicated post-launch support, and our team remains directly reachable on 076 013 9326.",
   },
 ];
