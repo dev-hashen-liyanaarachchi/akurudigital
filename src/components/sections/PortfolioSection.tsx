@@ -16,10 +16,9 @@ import type { ProjectCategory, ProjectItem } from "@/types/database";
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
-  "Web Systems",
-  "Websites",
-  "Mobile Apps",
-  "Academic & IoT",
+  "Web & E-Commerce",
+  "Enterprise Systems",
+  "Automation",
 ];
 
 interface PortfolioSectionProps {
@@ -108,7 +107,8 @@ export function PortfolioSection({ limit }: PortfolioSectionProps) {
                       <span className="h-2 w-2 rounded-full bg-amber-400/75" />
                       <span className="h-2 w-2 rounded-full bg-emerald-400/75" />
                     </div>
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       {project.livePreviewLabel}
                     </span>
                   </div>
@@ -173,16 +173,30 @@ export function PortfolioSection({ limit }: PortfolioSectionProps) {
                   </p>
                 </div>
 
-                {/* Tech Stack Chips */}
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
-                  {project.techStack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                {/* Tech Stack Chips & Live Visit Link */}
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.techStack.slice(0, 3).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-300 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white"
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      Live Site
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -297,13 +311,24 @@ export function PortfolioSection({ limit }: PortfolioSectionProps) {
 
             {/* Action Buttons */}
             <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+              {activeProject.liveUrl && (
+                <a
+                  href={activeProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary-glow inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white"
+                >
+                  Visit Live Website
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
               <a
                 href={buildWhatsAppUrl(
-                  `Hi Akuru Digital Lanka! I saw the "${activeProject.title}" case study on your website and would like to build a similar solution.`
+                  `Hi Akuru Digital Lanka! I saw "${activeProject.title}" in your live portfolio and would like to build a similar solution.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary-glow inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
               >
                 <MessageCircle className="h-4 w-4" />
                 Request Similar Solution
@@ -313,7 +338,7 @@ export function PortfolioSection({ limit }: PortfolioSectionProps) {
                 onClick={() => setActiveProject(null)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10"
               >
-                Estimate Cost <ExternalLink className="h-3.5 w-3.5" />
+                Estimate Cost <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

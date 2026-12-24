@@ -24,7 +24,10 @@ export interface ServiceItem {
   featured?: boolean;
 }
 
-export type ProjectCategory = "Web Systems" | "Websites" | "Mobile Apps" | "Academic & IoT";
+export type ProjectCategory =
+  | "Web & E-Commerce"
+  | "Enterprise Systems"
+  | "Automation";
 
 export interface ProjectItem {
   id: string;
@@ -42,6 +45,7 @@ export interface ProjectItem {
   accentFrom: string;
   accentTo: string;
   livePreviewLabel: string;
+  liveUrl?: string;
   featured: boolean;
 }
 

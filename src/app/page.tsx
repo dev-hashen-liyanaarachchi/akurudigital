@@ -15,7 +15,7 @@ export default function HomePage() {
       <HeroSection />
       <TechMarquee />
       <ServicesSection compact />
-      <PortfolioSection limit={6} />
+      <PortfolioSection />
       <WhyChooseSection />
       <ProjectEstimator />
       <PricingSection />

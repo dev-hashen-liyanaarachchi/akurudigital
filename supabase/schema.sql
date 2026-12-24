@@ -36,6 +36,7 @@ create table if not exists public.projects (
   accent_from text default '#00d4ff',
   accent_to text default '#8b5cf6',
   live_preview_label text,
+  live_url text,
   featured boolean default false,
   created_at timestamptz default now()
 );

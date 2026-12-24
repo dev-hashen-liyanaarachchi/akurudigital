@@ -235,154 +235,166 @@ export const SERVICES_DATA: ServiceItem[] = [
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "proj-lankapos",
-    slug: "lankapos-cloud-erp",
-    title: "LankaPOS Cloud ERP",
-    client: "Multi-Branch Retail Chain (Gampaha)",
-    category: "Web Systems",
+    id: "proj-shodepso",
+    slug: "shodepso-marketplace",
+    title: "Shodepso Marketplace",
+    client: "Shodepso Sri Lanka",
+    category: "Web & E-Commerce",
     year: "2026",
-    tagline: "Real-time multi-outlet POS, barcode billing & stock intelligence platform.",
+    tagline:
+      "Multi-vendor Sri Lankan e-commerce marketplace connecting verified local brands with islandwide buyers.",
     summary:
-      "A cloud-native retail management system replacing manual stock ledgers across 4 branches with instant barcode checkout, supplier tracking, and daily profit dashboards.",
+      "A full-scale multi-vendor commerce platform engineered for fast mobile shopping, dedicated vendor storefronts, islandwide 25-district delivery, and secure checkout options including Cash on Delivery, bank transfer, and cards.",
     challenge:
-      "The retailer suffered from stock mismatches between branches, slow billing queues during peak hours, and zero visibility into daily net profit.",
+      "Local brands and independent sellers needed a trustworthy, high-speed Sri Lankan marketplace with streamlined seller onboarding, reliable media storage, and automated order notifications.",
     solution:
-      "Engineered a responsive Next.js web POS backed by Supabase real-time PostgreSQL with thermal receipt printing, low-stock WhatsApp alerts, and role-based cashier permissions.",
+      "Architected a modern full-stack marketplace with a dedicated Seller Center, buyer protection workflows, real-time inventory management, cloud media delivery, and automated transactional email pipelines.",
     metrics: [
-      { label: "Checkout Speed", value: "3.2x Faster" },
-      { label: "Stock Accuracy", value: "99.4%" },
-      { label: "Branches Synced", value: "4 Outlets" },
+      { label: "Coverage", value: "25 Districts" },
+      { label: "Architecture", value: "Multi-Vendor" },
+      { label: "Edge Speed", value: "Global CDN" },
     ],
-    techStack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Cloudflare Edge",
+      "Supabase",
+      "R2 Media",
+    ],
     accentFrom: "#00d4ff",
     accentTo: "#6366f1",
-    livePreviewLabel: "Cloud Retail ERP",
+    livePreviewLabel: "shodepso.com",
+    liveUrl: "https://shodepso.com",
     featured: true,
   },
   {
-    id: "proj-ceylonstay",
-    slug: "ceylonstay-villa-booking",
-    title: "CeylonStay Luxury Booking",
-    client: "Boutique Hospitality Group",
-    category: "Websites",
+    id: "proj-earthpcms",
+    slug: "earth-homes-lands-pcms",
+    title: "EARTH-PCMS Enterprise Portal",
+    client: "Earth Homes Lands & Constructions (Pvt) Ltd",
+    category: "Enterprise Systems",
     year: "2026",
-    tagline: "Direct villa reservation portal with dynamic seasonal pricing & PayHere integration.",
+    tagline:
+      "Planning & Construction Management System uniting client inquiries, CAD workflows, invoicing, and live audit logs.",
     summary:
-      "An editorial, ultra-fast booking website designed to reduce third-party OTA commissions by capturing direct bookings from European and local travelers.",
+      "An end-to-end enterprise management platform built for Earth Homes Lands and Constructions to centralize client inquiries, architectural CAD files, construction milestones, financial invoicing, and security audit trails.",
     challenge:
-      "Over 70% of bookings came through high-commission platforms, and their old website took 7+ seconds to load on mobile.",
+      "Managing high-value land and construction projects across engineering, finance, and client teams required strict accountability, traceable CAD revisions, and real-time visibility over invoices and inquiries.",
     solution:
-      "Built a Cloudflare-hosted Next.js storefront with interactive room galleries, live availability calendars, instant WhatsApp concierge, and automated booking confirmation emails.",
+      "Engineered a role-secured enterprise web system featuring centralized real-time audit logging across inquiries, projects, CAD uploads, and invoicing—delivering full operational transparency from consultation to handover.",
     metrics: [
-      { label: "Direct Bookings", value: "+64%" },
-      { label: "Page Load Time", value: "0.7s" },
-      { label: "Lighthouse Score", value: "99 / 100" },
+      { label: "Audit Trail", value: "100% Live" },
+      { label: "Workflows", value: "CAD + Billing" },
+      { label: "Security", value: "Role-Based" },
     ],
-    techStack: ["Next.js", "Cloudflare Pages", "Supabase", "Framer Motion"],
-    accentFrom: "#38bdf8",
-    accentTo: "#a855f7",
-    livePreviewLabel: "Hospitality Booking Suite",
-    featured: true,
-  },
-  {
-    id: "proj-medsync",
-    slug: "medsync-clinic-management",
-    title: "MedSync Clinic & Channelling",
-    client: "Private Medical Center (Western Province)",
-    category: "Web Systems",
-    year: "2025",
-    tagline: "Digital patient queues, doctor schedules, e-prescriptions & pharmacy billing.",
-    summary:
-      "Streamlined clinic operations connecting receptionists, doctors, and in-house pharmacy under a single secure cloud portal.",
-    challenge:
-      "Patients waited over 90 minutes due to manual token sheets, while doctors lacked quick access to previous patient visit history.",
-    solution:
-      "Delivered an encrypted Supabase-powered clinic ERP featuring live TV queue screens, digital prescription templates, and automated SMS/WhatsApp appointment reminders.",
-    metrics: [
-      { label: "Patient Wait Time", value: "-45%" },
-      { label: "Daily Appointments", value: "250+" },
-      { label: "Paper Usage", value: "-80%" },
+    techStack: [
+      "React",
+      "TypeScript",
+      "Cloudflare Workers",
+      "PostgreSQL",
+      "Audit Engine",
     ],
-    techStack: ["React", "Next.js", "Supabase RLS", "Tailwind CSS", "PDF Engine"],
-    accentFrom: "#8b5cf6",
-    accentTo: "#ec4899",
-    livePreviewLabel: "Healthcare Management Portal",
-    featured: true,
-  },
-  {
-    id: "proj-swiftcart",
-    slug: "swiftcart-lk-ecommerce",
-    title: "SwiftCart LK Storefront",
-    client: "Electronics & Tech Accessories Brand",
-    category: "Websites",
-    year: "2026",
-    tagline: "Conversion-engineered Sri Lankan e-commerce store with COD & courier tracking.",
-    summary:
-      "A high-converting dark-mode tech storefront built for blazing mobile speed, instant cart checkout, and automated courier dispatch labels.",
-    challenge:
-      "High cart abandonment on mobile devices and time-consuming manual order tracking from Facebook & Instagram messages.",
-    solution:
-      "Built a custom Next.js storefront with 1-page Cash-on-Delivery checkout, WhatsApp order sync, live stock badges, and an admin order pipeline.",
-    metrics: [
-      { label: "Conversion Rate", value: "4.8%" },
-      { label: "Mobile Speed", value: "98 / 100" },
-      { label: "Order Admin Time", value: "-60%" },
-    ],
-    techStack: ["Next.js", "TypeScript", "Supabase", "Cloudflare Edge"],
-    accentFrom: "#06b6d4",
-    accentTo: "#3b82f6",
-    livePreviewLabel: "E-Commerce Platform",
-    featured: true,
-  },
-  {
-    id: "proj-edutrack",
-    slug: "edutrack-mobile-lms",
-    title: "EduTrack Academy App",
-    client: "Leading A/L & IT Institute",
-    category: "Mobile Apps",
-    year: "2025",
-    tagline: "Student attendance QR scanner, recorded lessons & monthly fee tracking app.",
-    summary:
-      "A cross-platform mobile and web companion helping institutes manage 1,200+ students with QR attendance cards, protected video lessons, and parent notifications.",
-    challenge:
-      "Manual class fee marking caused long entry queues and made it difficult for parents to verify attendance.",
-    solution:
-      "Developed a Flutter mobile app synced with a Next.js admin panel and Supabase backend for sub-second QR attendance scanning and instant WhatsApp attendance alerts.",
-    metrics: [
-      { label: "Active Students", value: "1,200+" },
-      { label: "QR Check-in", value: "< 1 sec" },
-      { label: "Fee Collection", value: "+38%" },
-    ],
-    techStack: ["Flutter", "Next.js", "Supabase", "PostgreSQL", "QR Engine"],
-    accentFrom: "#6366f1",
-    accentTo: "#00d4ff",
-    livePreviewLabel: "Education Mobile Suite",
-    featured: false,
-  },
-  {
-    id: "proj-smartagro",
-    slug: "smartagro-iot-fyp",
-    title: "SmartAgro AI & IoT Monitor",
-    client: "BSc (Hons) Final Year Research Showcase",
-    category: "Academic & IoT",
-    year: "2026",
-    tagline: "ESP32 greenhouse telemetry + ML crop disease detection web dashboard.",
-    summary:
-      "A distinction-grade Final Year Project combining real-time soil/humidity sensor telemetry, automated irrigation triggers, and AI leaf disease diagnostics.",
-    challenge:
-      "Needed a clean real-time web interface bridging hardware sensors, a Python vision model, and cloud history logs within a tight academic semester.",
-    solution:
-      "Architected a Next.js live telemetry dashboard backed by Supabase Realtime and a FastAPI ML inference service, complete with IEEE SRS & full viva documentation.",
-    metrics: [
-      { label: "Sensor Latency", value: "180ms" },
-      { label: "Model Accuracy", value: "94.6%" },
-      { label: "Academic Grade", value: "First Class" },
-    ],
-    techStack: ["Next.js", "Python FastAPI", "Supabase", "ESP32", "Tailwind CSS"],
     accentFrom: "#10b981",
     accentTo: "#00d4ff",
-    livePreviewLabel: "Smart IoT Telemetry",
-    featured: false,
+    livePreviewLabel: "earthhomeslands.com",
+    liveUrl: "https://earthhomeslands.com",
+    featured: true,
+  },
+  {
+    id: "proj-acurafp",
+    slug: "acurafp-architectural-studio",
+    title: "acuraFP — Floor Plan Studio",
+    client: "acuraFP (UK, AU, CA, ES & LK Markets)",
+    category: "Web & E-Commerce",
+    year: "2026",
+    tagline:
+      "International architectural drafting & 2D/3D floor plan platform serving real estate agencies worldwide.",
+    summary:
+      "A sleek, publication-grade digital platform for acuraFP showcasing 2D architectural floor plans, 3D isometric cutaways, textured and color-coded layouts, LiDAR redraws, and custom agency white-label styling.",
+    challenge:
+      "Serving real estate photographers and agencies across the UK, Australia, Canada, Spain, and Sri Lanka demanded razor-sharp visual presentation, categorized service galleries, and effortless admin media management.",
+    solution:
+      "Built an ultra-fast edge-deployed studio platform with dynamic Textured & Color Floor Plan showcases, structured service categories, and custom admin media slots for instant portfolio updates.",
+    metrics: [
+      { label: "Markets Served", value: "5 Countries" },
+      { label: "Asset Quality", value: "2D / 3D CAD" },
+      { label: "Response Time", value: "Sub-50ms" },
+    ],
+    techStack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Admin Media CMS",
+      "Cloudflare Edge",
+    ],
+    accentFrom: "#a855f7",
+    accentTo: "#38bdf8",
+    livePreviewLabel: "acurafp.com",
+    liveUrl: "https://acurafp.com",
+    featured: true,
+  },
+  {
+    id: "proj-efl-kpi",
+    slug: "efl-3pl-kpi-intelligence",
+    title: "EFL 3PL CSS — KPI Dashboard",
+    client: "EFL 3PL Customer Service & Logistics",
+    category: "Enterprise Systems",
+    year: "2026",
+    tagline:
+      "Real-time third-party logistics KPI tracking, SLA compliance monitoring, and operational analytics portal.",
+    summary:
+      "A high-precision enterprise analytics dashboard engineered to track third-party logistics (3PL) customer service KPIs, fulfillment targets, and daily operational metrics in real time.",
+    challenge:
+      "Logistics supervisors needed an instant, accurate single source of truth to monitor SLA compliance and team KPIs without manually compiling complex spreadsheets every day.",
+    solution:
+      "Delivered a cloud-hosted KPI monitoring application on Cloudflare edge infrastructure with clear executive performance indicators, structured reporting views, and instant browser access.",
+    metrics: [
+      { label: "Visibility", value: "Real-Time" },
+      { label: "Domain", value: "3PL Logistics" },
+      { label: "Reporting", value: "Automated" },
+    ],
+    techStack: [
+      "React",
+      "TypeScript",
+      "Cloudflare Workers",
+      "Analytics Engine",
+    ],
+    accentFrom: "#38bdf8",
+    accentTo: "#6366f1",
+    livePreviewLabel: "kpi.efl3plcss.workers.dev",
+    liveUrl: "https://kpi.efl3plcss.workers.dev",
+    featured: true,
+  },
+  {
+    id: "proj-amante-automation",
+    slug: "amante-efl-operations-automation",
+    title: "Amante & EFL Automation Suite",
+    client: "Enterprise Retail & 3PL Operations",
+    category: "Automation",
+    year: "2026",
+    tagline:
+      "Automated monthly Rider Authorization PDF/ZIP generation and multi-customer logistics workflow engine.",
+    summary:
+      "A custom business automation platform eliminating repetitive manual document preparation by automatically generating structured monthly Rider Authorization PDFs and bundled ZIP archives across customer accounts.",
+    challenge:
+      "Preparing monthly rider authorization documents across multiple logistics customers manually consumed hours of staff time and carried high risk of formatting or data-entry mistakes.",
+    solution:
+      "Engineered a browser-accessible automation engine supporting multi-customer templates (including Amante & EFL OTHER accounts) with 1-click batch PDF creation and instant ZIP packaging.",
+    metrics: [
+      { label: "Output Format", value: "Batch PDF/ZIP" },
+      { label: "Manual Effort", value: "-90% Time" },
+      { label: "Accuracy", value: "Zero-Error" },
+    ],
+    techStack: [
+      "TypeScript",
+      "PDF Generation",
+      "ZIP Archiver",
+      "Cloudflare Workers",
+    ],
+    accentFrom: "#8b5cf6",
+    accentTo: "#ec4899",
+    livePreviewLabel: "automation.efl3plcss.workers.dev",
+    liveUrl: "https://automation.efl3plcss.workers.dev",
+    featured: true,
   },
 ];
 
