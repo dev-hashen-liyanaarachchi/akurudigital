@@ -1,0 +1,4 @@
+# Cloudflare Pages / Wrangler configuration
+name = "akuru-digital-lanka"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "out"
