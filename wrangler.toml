@@ -1,4 +1,8 @@
-# Cloudflare Pages / Wrangler configuration
-name = "akuru-digital-lanka"
+# Cloudflare Workers Static Assets configuration
+# Static asset requests are free & unlimited (do not consume Worker request quota)
+name = "akurudigital"
 compatibility_date = "2025-01-01"
-pages_build_output_dir = "out"
+
+[assets]
+directory = "./out"
+not_found_handling = "404-page"
